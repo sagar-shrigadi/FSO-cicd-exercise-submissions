@@ -23,3 +23,16 @@ test('front page can be opened', async ({page}) => {
   await expect(page.getByText('ivysaur')).toBeVisible()
   await expect(page.getByText('Pokémon and Pokémon character names are trademarks of Nintendo.')).toBeVisible()
 })
+
+test('can navigate from front page to a pokemon\'s page', async ({page}) => {
+  // front page
+  await page.goto('http://localhost:8080/')
+  await expect(page.getByText('Pokémon and Pokémon character names are trademarks of Nintendo.')).toBeVisible()
+
+  await expect(page.getByText('arbok')).toBeVisible()
+  
+  await page.getByText('arbok').click()
+  // navigates to the pokemon page
+  await expect(page.getByText('unnerve')).toBeVisible()
+  await expect(page.getByText('intimidate')).toBeVisible()
+})
